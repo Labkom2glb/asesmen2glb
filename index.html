@@ -592,8 +592,8 @@
         
         <!-- Bagian Kanan (Gambar Banner) -->
         <div style="flex:2; min-width:280px; min-height:110px; background: rgba(0,0,0,0.1); border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);">
-            <img id="headerImageBanner" src="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:fill; display:none; z-index:0;" alt="Banner Header" onerror="this.style.display='none'">
-            <div id="headerImageBannerPlaceholder" style="position:relative; z-index:1; color: rgba(255,255,255,0.4); font-weight: 800; letter-spacing: 2px; font-size: 1.2rem;">BANNER HEADER</div>
+            <img id="headerImageBanner" src="https://res.cloudinary.com/dqztkjx8i/image/upload/v1795446865/Banner_Animasi_1_xhjue4.gif" style="position:absolute; inset:0; width:100%; height:100%; object-fit:fill; display:block; z-index:0;" alt="Banner Header" onerror="this.style.display='none'; document.getElementById('headerImageBannerPlaceholder').style.display='block';">
+            <div id="headerImageBannerPlaceholder" style="position:relative; z-index:1; color: rgba(255,255,255,0.4); font-weight: 800; letter-spacing: 2px; font-size: 1.2rem; display:none;">BANNER HEADER</div>
         </div>
         
       </div>
@@ -619,7 +619,7 @@
         <!-- SIDEBAR SOAL PANEL -->
         <div id="sidebarSoalContainer" class="no-print" style="display:none; margin-bottom: 0.75rem; width: 100%;"></div>
 
-        <button type="button" class="btn no-print" id="btnCallPanitia" style="background:#ef4444; color:#fff; border:none; font-weight:800; text-shadow:0 1px 2px rgba(0,0,0,0.3); flex-shrink: 0; padding: 0.5rem 0.8rem; justify-content: center; border-radius: var(--radius-sm); margin: 0 0.5rem 0 0; min-width: 140px; font-size: 0.85rem; transition: background 0.2s;">📞 Call Panitia</button>
+        <button type="button" class="btn no-print" id="btnCallPanitia" style="display: none !important; background:#ef4444; color:#fff; border:none; font-weight:800; text-shadow:0 1px 2px rgba(0,0,0,0.3); flex-shrink: 0; padding: 0.5rem 0.8rem; justify-content: center; border-radius: var(--radius-sm); margin: 0 0.5rem 0 0; min-width: 140px; font-size: 0.85rem; transition: background 0.2s;" disabled>📞 Call Panitia</button>
 
         <!-- Chatbox Sidebar -->
         <div id="sidebarChatBox" class="sidebar-chat no-print" style="display:none;">
@@ -1460,47 +1460,49 @@
 
       <!-- TAB: KARTU MURID (VIEW ONLY) -->
       <section id="tab-kartu-murid-view" class="tab-section">
-        <div class="card no-print" style="margin-bottom:1.25rem;">
-          <div class="card-header">
-            <div>
-              <div class="card-title">🪪 Kartu Murid (Ukuran Fisik 9x6 cm)</div>
-              <div class="card-subtitle">Desain kartu proporsional dengan informasi spesifik. Tersedia opsi orientasi dan pengaturan cetak kertas.</div>
+        <div class="layout-kartu">
+          <div class="card no-print" style="margin-bottom:1.25rem;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🪪 Kartu Murid (Ukuran Fisik 9x6 cm)</div>
+                <div class="card-subtitle">Desain kartu proporsional dengan informasi spesifik. Tersedia opsi orientasi dan pengaturan cetak kertas.</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnCetakSemuaKartuMuridView">🖨️ Cetak Kartu Murid (A4)</button>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnCetakSemuaKartuMuridView">🖨️ Cetak Kartu Murid (A4)</button>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Filter Kelas / Rombel</label>
+                <select id="kartuMuridKelasViewFilter" class="form-control">
+                  <option value="ALL">Semua Kelas (Cetak Sekaligus)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Desain Kartu</label>
+                <select id="kartuMuridOrientationSelect" class="form-control">
+                  <option value="portrait">Portrait (6cm x 9cm)</option>
+                  <option value="landscape">Landscape (9cm x 6cm)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Orientasi Kertas A4</label>
+                <select id="printOrienKartuMurid" class="form-control">
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Skala Cetak (%)</label>
+                <input type="number" id="printScaleKartuMurid" class="form-control" value="100" min="50" max="150" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kartu per Halaman A4</label>
+                <input type="number" id="perPageKartuMurid" class="form-control" value="10" min="1" max="50" />
+              </div>
+            </div>
           </div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="form-label">Filter Kelas / Rombel</label>
-              <select id="kartuMuridKelasViewFilter" class="form-control">
-                <option value="ALL">Semua Kelas (Cetak Sekaligus)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Desain Kartu</label>
-              <select id="kartuMuridOrientationSelect" class="form-control">
-                <option value="portrait">Portrait (6cm x 9cm)</option>
-                <option value="landscape">Landscape (9cm x 6cm)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Orientasi Kertas A4</label>
-              <select id="printOrienKartuMurid" class="form-control">
-                <option value="portrait">Portrait</option>
-                <option value="landscape">Landscape</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Skala Cetak (%)</label>
-              <input type="number" id="printScaleKartuMurid" class="form-control" value="100" min="50" max="150" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Kartu per Halaman A4</label>
-              <input type="number" id="perPageKartuMurid" class="form-control" value="10" min="1" max="50" />
-            </div>
+          <div class="a4-scroll-wrapper">
+            <div id="cardsContainerMuridGridView" style="display:flex; flex-direction:column; gap:20px; width:100%; align-items:center;"></div>
           </div>
-        </div>
-        <div class="a4-scroll-wrapper">
-          <div id="cardsContainerMuridGridView" style="display:flex; flex-direction:column; gap:20px; width:100%; align-items:center;"></div>
         </div>
       </section>
 
@@ -1552,7 +1554,7 @@
       <!-- TAB: GENERATOR DOKUMEN -->
       <section id="tab-dokumen" class="tab-section">
         <div class="grid-sidebar">
-          <div class="card no-print">
+          <div class="card no-print" style="position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; align-self: start; z-index: 10;">
             <div class="card-header"><div><div class="card-title">⚙️ Generator Dokumen Asesmen</div></div></div>
             <div class="form-group">
               <label class="form-label">1. Pilih Jenis Dokumen</label>
@@ -1577,6 +1579,7 @@
             <div class="form-group" id="groupDokumenRuang">
               <label class="form-label">4. Pilih Ruangan</label>
               <select id="dokumenRuangSelect" class="form-control">
+                <option value="ALL" style="font-weight: bold; color: var(--primary);">Semua Ruangan (Cetak Masal)</option>
                 <option value="Ruang 1">Ruang 1</option><option value="Ruang 2">Ruang 2</option><option value="Ruang 3">Ruang 3</option><option value="Ruang 4">Ruang 4</option><option value="Ruang 5">Ruang 5</option>
                 <option value="Ruang 6">Ruang 6</option><option value="Ruang 7">Ruang 7</option><option value="Ruang 8">Ruang 8</option><option value="Ruang 9">Ruang 9</option><option value="Ruang 10">Ruang 10</option>
                 <option value="Ruang 11">Ruang 11</option><option value="Ruang 12">Ruang 12</option><option value="Ruang 13">Ruang 13</option><option value="Ruang 14">Ruang 14</option><option value="Ruang 15">Ruang 15</option>
@@ -1594,7 +1597,7 @@
             <button type="button" class="btn btn-primary" id="btnCetakDokumenA4" style="margin-top:1rem; width:100%;">🖨️ Cetak / Simpan PDF</button>
           </div>
           <div>
-            <div class="a4-scroll-wrapper" style="margin-top:0;">
+            <div class="a4-scroll-wrapper" id="dokumenScrollWrapper" style="margin-top:0;">
                 <div class="a4-kertas portrait" id="dokumenA4Kertas">
                     <div class="a4-content" id="dokumenPaperContent" style="display:block; padding: 1.5cm; zoom: 100%; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; color: #000; width: 100%; height: 100%;">
                         <div id="dokumenPaperPreview"></div>
@@ -2287,7 +2290,7 @@
             tahunAjaran: '2026/2027',
             logoKiriUrl: 'https://res.cloudinary.com/dqztkjx8i/image/upload/v1760327080/Lambang_Kabupaten_Muara_Enim_g9pdvy.gif',
             logoKananUrl: 'https://res.cloudinary.com/dqztkjx8i/image/upload/v1760185516/1692069187442-removebg-preview_y1vwbd.png',
-            headerBannerUrl: '',
+            headerBannerUrl: 'https://res.cloudinary.com/dqztkjx8i/image/upload/v1795446865/Banner_Animasi_1_xhjue4.gif',
             runningText: 'Selamat datang di Sistem Informasi dan Manajemen Asesmen Digital SMPN 2 Gelumbang. Akses portal utama =>> bit.ly/guruwali2glb <<=',
             darkMode: false,
             autoSyncCloud: true,
@@ -2338,7 +2341,7 @@
           }
           
           if (fileId) {
-              // MENGGUNAKAN ENDPOINT THUMBNAIL (Jalur khusus web agar tidak diblokir Google)
+              // MENGGUNAKAN ENDPOINT THUMBNAIL (Jalur paling aman dari pemblokiran Google Drive saat ini)
               return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
           }
           
@@ -2360,6 +2363,7 @@
               if (!parsed.settings.studentCsvUrl) parsed.settings.studentCsvUrl = defaultDb.settings.studentCsvUrl;
               if (!parsed.settings.guruCsvUrl) parsed.settings.guruCsvUrl = defaultDb.settings.guruCsvUrl;
               if (!parsed.settings.linksExtra) parsed.settings.linksExtra = defaultDb.settings.linksExtra;
+              if (!parsed.settings.headerBannerUrl) parsed.settings.headerBannerUrl = defaultDb.settings.headerBannerUrl;
               
               // PROTEKSI URL GAMBAR: Format ulang semua link Drive otomatis saat dimuat dari Database
               if (parsed.students) {
@@ -2804,6 +2808,9 @@
 
                       if (cloudData.settings) {
                           db.settings = { ...db.settings, ...cloudData.settings };
+                          if (!db.settings.headerBannerUrl) {
+                              db.settings.headerBannerUrl = getDefaultData().settings.headerBannerUrl;
+                          }
                           db.settings.templatesPortrait = localTemplatesP;
                           db.settings.templatesLandscape = localTemplatesL;
                           db.settings.bgKartuPortrait = localBgP;
@@ -2878,7 +2885,7 @@
       async function fetchPesertaCSV(isSilent = false) {
           const csvInput = document.getElementById('settingStudentCsvUrl');
           const csvUrl = (csvInput ? csvInput.value : '') || db.settings.studentCsvUrl;
-          if(!csvUrl) return;
+          if(!csvUrl || !csvUrl.startsWith('http')) return;
           try {
               if(!isSilent) showToast('Mengunduh data Peserta dari Spreadsheet...');
               // Tambahkan cache-busting untuk mencegah TypeError / Failed to Fetch dari browser
@@ -2941,7 +2948,7 @@
                   if(!isSilent) showToast(`Berhasil menyinkronkan ${newData.length} Peserta Asesmen dengan Foto (BW) & QR (BX)!`);
               }
           } catch (e) {
-              console.error(e);
+              console.warn('Gagal memuat CSV Peserta (Bisa diabaikan jika offline/sandbox):', e.message);
               if(!isSilent) showToast('Gagal memuat CSV Peserta.');
           }
       }
@@ -2949,7 +2956,7 @@
       async function fetchGuruCSV(isSilent = false) {
           const csvInput = document.getElementById('settingGuruCsvUrl');
           const csvUrl = (csvInput ? csvInput.value : '') || db.settings.guruCsvUrl;
-          if(!csvUrl) return;
+          if(!csvUrl || !csvUrl.startsWith('http')) return;
           try {
               if(!isSilent) showToast('Mengunduh data Guru & Pegawai...');
               // Tambahkan cache-busting untuk mencegah TypeError / Failed to Fetch dari browser
@@ -3016,8 +3023,76 @@
                   if(!isSilent) showToast(`Berhasil menyinkronkan ${newData.length} Data Guru dengan Foto (Kolom Q)!`);
               }
           } catch (e) {
-              console.error(e);
+              console.warn('Gagal memuat CSV Guru (Bisa diabaikan jika offline/sandbox):', e.message);
               if(!isSilent) showToast('Gagal memuat CSV Guru.');
+          }
+      }
+
+      async function fetchTautanSoalCSV(isSilent = true) {
+          try {
+              const url = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRdIGsy2dIECFAaBbi1LHI75LYLckbV9gUxnxJQSUp9GWEgCWHwfgQEotNw_BgU_kPZZpbWfG4am4Vj/pub?gid=395286251&single=true&output=csv';
+              const response = await fetch(url + '&t=' + new Date().getTime());
+              if(!response.ok) return;
+              const csvText = await response.text();
+              const arr = parseCSVString(csvText);
+              
+              if (arr.length > 1) {
+                  // Pastikan objek links ada
+                  if(!db.settings.links) db.settings.links = { kelas7: [], kelas8: [], kelas9: [] };
+                  
+                  // Reset link sementara agar bersih sebelum diisi ulang dari cloud
+                  ['kelas7', 'kelas8', 'kelas9'].forEach(k => {
+                      for(let i = 0; i < 10; i++) {
+                          if(!db.settings.links[k][i]) db.settings.links[k][i] = {mapel: `Mapel ${i+1}`, url: '', aktif: false};
+                          db.settings.links[k][i].url = '';
+                          db.settings.links[k][i].aktif = false;
+                      }
+                  });
+
+                  // Indeks penghitung per kelas
+                  let idx7 = 0, idx8 = 0, idx9 = 0;
+
+                  for(let i = 1; i < arr.length; i++) {
+                      let r = arr[i];
+                      if(r.length < 3) continue; // Butuh minimal 3 kolom (Kelas, Mapel, Tautan)
+                      
+                      let kelas = (r[0] || '').toString().trim();
+                      let mapel = (r[1] || '').trim();
+                      let tautan = (r[2] || '').trim();
+                      
+                      if(!kelas || !mapel || !tautan) continue;
+
+                      let targetGroup = '';
+                      let targetIdx = 0;
+
+                      // Deteksi Tingkat Kelas secara pintar
+                      if(kelas.includes('7') || kelas.toUpperCase() === 'VII') {
+                          targetGroup = 'kelas7';
+                          targetIdx = idx7++;
+                      } else if(kelas.includes('8') || kelas.toUpperCase() === 'VIII') {
+                          targetGroup = 'kelas8';
+                          targetIdx = idx8++;
+                      } else if(kelas.includes('9') || kelas.toUpperCase() === 'IX') {
+                          targetGroup = 'kelas9';
+                          targetIdx = idx9++;
+                      }
+
+                      // Simpan data tautan (Maksimal 10 tautan per tingkat agar UI tidak rusak)
+                      if(targetGroup && targetIdx < 10) {
+                          db.settings.links[targetGroup][targetIdx] = {
+                              mapel: mapel,
+                              url: tautan,
+                              aktif: true
+                          };
+                      }
+                  }
+                  
+                  saveData();
+                  renderDashboardLinks(); // Perbarui Sidebar Panel Soal
+                  if(!isSilent) showToast('Tautan Soal berhasil ditarik otomatis dari Spreadsheet!');
+              }
+          } catch(e) {
+              console.warn('Gagal menarik Tautan Soal CSV:', e);
           }
       }
 
@@ -3689,8 +3764,9 @@
           // Update Banner Header
           const bannerImg = document.getElementById('headerImageBanner');
           const placeholder = document.getElementById('headerImageBannerPlaceholder');
-          if (db.settings.headerBannerUrl && bannerImg) {
-              bannerImg.src = db.settings.headerBannerUrl;
+          const bannerUrl = db.settings.headerBannerUrl || 'https://res.cloudinary.com/dqztkjx8i/image/upload/v1795446865/Banner_Animasi_1_xhjue4.gif';
+          if (bannerUrl && bannerImg) {
+              bannerImg.src = bannerUrl;
               bannerImg.style.display = 'block';
               if(placeholder) placeholder.style.display = 'none';
           } else if (bannerImg) {
@@ -3856,6 +3932,7 @@
           let tgl = '';
           let mapel = document.getElementById('dokumenMapelInput') ? document.getElementById('dokumenMapelInput').value : '';
           let pengawasCode = '-';
+          let waktuPelaksanaan = '-';
           
           let rMatch = ruang.match(/\d+/);
           let rIndex = rMatch ? parseInt(rMatch[0], 10) - 1 : 0;
@@ -3864,17 +3941,9 @@
               const day = db.jadwal_data[dIdx];
               const slot = day.slots[sIdx];
               tgl = day.day;
-              if (slot.assignments && slot.assignments[rIndex] && slot.assignments[rIndex] !== '-') {
+              waktuPelaksanaan = slot.time;
+              if (ruang !== 'ALL' && slot.assignments && slot.assignments[rIndex] && slot.assignments[rIndex] !== '-') {
                   pengawasCode = slot.assignments[rIndex];
-              }
-          }
-          
-          const kertas = document.getElementById('dokumenA4Kertas');
-          if (kertas) {
-              if (jenis === 'DAFTAR_HADIR_PENGAWAS' || jenis === 'DAFTAR_HADIR_PANITIA') {
-                  kertas.classList.remove('portrait'); kertas.classList.add('landscape');
-              } else {
-                  kertas.classList.remove('landscape'); kertas.classList.add('portrait');
               }
           }
           
@@ -3884,6 +3953,9 @@
           document.getElementById('groupDokumenSesi').style.display = showPesertaOptions ? 'flex' : 'none';
           document.getElementById('groupDokumenMapel').style.display = showPesertaOptions ? 'flex' : 'none';
 
+          const scaleVal = document.getElementById('dokumenPrintScale').value || 100;
+          const orientGlobal = (jenis === 'DAFTAR_HADIR_PENGAWAS' || jenis === 'DAFTAR_HADIR_PANITIA') ? 'landscape' : 'portrait';
+
           if (['BERITA_ACARA', 'INSTRUMEN_MONITORING', 'SURAT_IZIN', 'TATA_TERTIB'].includes(jenis)) {
               let docUrl = '';
               if (jenis === 'INSTRUMEN_MONITORING') docUrl = 'https://docs.google.com/document/d/17OBTMyMl-NUVoVIzHi69r1XYiKBoUM0oQkmxOX2ccvI/preview';
@@ -3891,12 +3963,16 @@
               else if (jenis === 'SURAT_IZIN') docUrl = 'https://docs.google.com/document/d/1pUAz1J83Hg3Dtz1ke5z2KzHE5HP1aoF9aTtNoBtDvo4/preview';
               else if (jenis === 'TATA_TERTIB') docUrl = 'https://docs.google.com/document/d/1ajdYaaoDO04MkjZ3pjnhWwa_z7UlOh8YTb3OnwTdrrw/preview';
 
-              document.getElementById('dokumenPaperPreview').innerHTML = `
-                  <div style="width:calc(100% + 4.5rem); height:85vh; min-height:600px; display:flex; flex-direction:column; margin: -2rem -2.25rem;">
-                      <div class="no-print" style="padding: 10px; background: #fff3cd; color: #856404; text-align: center; font-size: 0.85rem; border-bottom: 1px solid #ffeeba;">
-                          💡 <strong>Info:</strong> Dokumen terhubung ke Google Docs. Gunakan tombol cetak/unduh di dokumen.
+              document.getElementById('dokumenScrollWrapper').innerHTML = `
+                  <div class="a4-kertas portrait">
+                      <div class="a4-content dokumen-page-content" style="display:block; padding: 1.5cm; zoom: ${scaleVal}%; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; color: #000; width: 100%; height: 100%;">
+                          <div style="width:calc(100% + 4.5rem); height:85vh; min-height:600px; display:flex; flex-direction:column; margin: -2rem -2.25rem;">
+                              <div class="no-print" style="padding: 10px; background: #fff3cd; color: #856404; text-align: center; font-size: 0.85rem; border-bottom: 1px solid #ffeeba;">
+                                  💡 <strong>Info:</strong> Dokumen terhubung ke Google Docs. Gunakan tombol cetak/unduh di dokumen.
+                              </div>
+                              <iframe src="${docUrl}" width="100%" height="100%" style="border: none; flex: 1; background: #f3f3f3;"></iframe>
+                          </div>
                       </div>
-                      <iframe src="${docUrl}" width="100%" height="100%" style="border: none; flex: 1; background: #f3f3f3;"></iframe>
                   </div>
               `;
               return;
@@ -3904,57 +3980,156 @@
 
           let body = '';
           if(jenis === 'DAFTAR_HADIR_PESERTA') {
-              let pengawasName = "Data pengawas belum diseting", pengawasNip = "-";
-              if (pengawasCode !== '-') {
-                  let t = db.teachers.find(x => x.kode === pengawasCode);
-                  if (t) { pengawasName = t.nama; pengawasNip = t.nip || '-'; }
-              }
-
-              let roomStudents = db.students.filter(s => {
-                  let sR = (s.ruang || '').trim().toLowerCase();
-                  let cR = ruang.trim().toLowerCase();
-                  if (sR === cR) return true;
-                  let sMatch = sR.match(/\d+/), cMatch = cR.match(/\d+/);
-                  return (sMatch && cMatch && parseInt(sMatch[0], 10) === parseInt(cMatch[0], 10));
-              });
-              
-              let tableRows = '';
-              for (let i = 0; i < 32; i++) {
-                  let st = roomStudents[i];
-                  let sigMargin = (i % 2 === 0) ? '0' : '45%'; 
-                  let bgRow = (i % 2 === 0) ? 'background-color: #ffffff;' : 'background-color: #f1f5f9;';
-                  let dots = '......................................';
-                  tableRows += `<tr style="${bgRow}">
-                      <td style="padding:2px 4px;text-align:center; border: 1px solid #000; font-size:0.75rem;">${i+1}</td>
-                      <td style="padding:2px 4px;text-align:center; border: 1px solid #000; font-weight:600; white-space:nowrap; font-size:0.75rem;">${st ? (st.no_asesmen || '-') : ''}</td>
-                      <td style="padding:2px 4px; border: 1px solid #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:0.75rem;">${st ? st.nama : ''}</td>
-                      <td style="padding:2px 4px; border: 1px solid #000; height:18px; vertical-align:middle;"><div style="margin-left:${sigMargin}; font-size:0.7rem; color:#000; letter-spacing:0.5px;">${i+1}. ${dots}</div></td>
-                  </tr>`;
-              }
-
-              body = `<h3 style="text-align:center; margin-bottom:0.75rem; font-size:1.15rem; text-transform:uppercase;">DAFTAR HADIR PESERTA ASESMEN</h3>
-                      <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem; font-size: 0.85rem;">
-                          <div>Ruang: <strong>${ruang}</strong><br/>Mata Pelajaran: <strong>${mapel}</strong></div>
-                          <div style="text-align:right;">Tanggal: <strong>${tgl}</strong><br/>Tahun Ajaran: <strong>${db.settings.tahunAjaran}</strong></div>
+              let logoKiriHtml = (db.settings.logoKiriUrl || db.settings.logoUrl) ? `<img src="${db.settings.logoKiriUrl || db.settings.logoUrl}" style="width:70px; height:70px; object-fit:contain;" />` : `<div style="width:70px;"></div>`;
+              let logoKananHtml = db.settings.logoKananUrl ? `<img src="${db.settings.logoKananUrl}" style="width:70px; height:70px; object-fit:contain;" />` : `<div style="width:70px;"></div>`;
+              let headerTemplate = `
+                  <div class="kop-surat" style="justify-content: space-between;">
+                      <div class="kop-logo">${logoKiriHtml}</div>
+                      <div class="kop-text" style="flex:1; padding: 0 1rem;">
+                          <div class="kop-dinas">${db.settings.dinas}</div>
+                          <div class="kop-sekolah">${db.settings.nama}</div>
+                          <div class="kop-alamat">${db.settings.alamat}</div>
                       </div>
-                      <table style="table-layout:fixed; width:100%; border-collapse:collapse; margin-top:0.2rem; font-size:0.75rem; border:1px solid #000;">
-                        <thead>
-                          <tr style="background-color:#e2e8f0;">
-                            <th style="padding:4px;width:6%;text-align:center;border:1px solid #000;">NO</th>
-                            <th style="padding:4px;width:24%;text-align:center;border:1px solid #000;">NO. ASESMEN</th>
-                            <th style="padding:4px;width:40%;text-align:center;border:1px solid #000;">NAMA LENGKAP</th>
-                            <th style="padding:4px;width:30%;text-align:center;border:1px solid #000;">TANDA TANGAN</th>
-                          </tr>
-                        </thead>
-                        <tbody>${tableRows}</tbody>
+                      <div class="kop-logo">${logoKananHtml}</div>
+                  </div>`;
+
+              let ruangList = ruang === 'ALL' ? Array.from({length: 20}, (_, i) => `Ruang ${i+1}`) : [ruang];
+              let allBodies = [];
+
+              ruangList.forEach((rName, idx) => {
+                  let rMatchLoop = rName.match(/\d+/);
+                  let rIndexLoop = rMatchLoop ? parseInt(rMatchLoop[0], 10) - 1 : 0;
+                  
+                  let pCode = '-';
+                  if (dIdx !== '' && sIdx !== '' && db.jadwal_data && db.jadwal_data[dIdx] && db.jadwal_data[dIdx].slots[sIdx]) {
+                      const slot = db.jadwal_data[dIdx].slots[sIdx];
+                      if (slot.assignments && slot.assignments[rIndexLoop] && slot.assignments[rIndexLoop] !== '-') {
+                          pCode = slot.assignments[rIndexLoop];
+                      }
+                  }
+
+                  let pengawasName = "Data pengawas belum diseting", pengawasNip = "-";
+                  if (pCode !== '-') {
+                      let t = db.teachers.find(x => x.kode === pCode);
+                      if (t) { pengawasName = t.nama; pengawasNip = t.nip || '-'; }
+                  }
+
+                  let roomStudents = db.students.filter(s => {
+                      let sR = (s.ruang || '').trim().toLowerCase();
+                      let cR = rName.trim().toLowerCase();
+                      if (sR === cR) return true;
+                      let sMatch = sR.match(/\d+/), cMatch = cR.match(/\d+/);
+                      return (sMatch && cMatch && parseInt(sMatch[0], 10) === parseInt(cMatch[0], 10));
+                  });
+                  
+                  // Lewati proses jika dalam mode Cetak Masal dan ruangan tersebut kosong tanpa siswa
+                  if (ruang === 'ALL' && roomStudents.length === 0) return;
+                  
+                  let tableRows = '';
+                  for (let i = 0; i < 32; i++) {
+                      let st = roomStudents[i];
+                      let sigMargin = (i % 2 === 0) ? '0' : '45%'; 
+                      // Baris Ganjil (indeks 0, 2, 4 -> No 1, 3, 5) menggunakan abu-abu lebih pekat #e2e8f0 agar jelas saat diprint
+                      let bgRow = (i % 2 === 0) ? 'background-color: #e2e8f0;' : 'background-color: #ffffff;';
+                      let dots = '......................................';
+                      tableRows += `<tr style="${bgRow}">
+                          <td style="padding:2px 4px;text-align:center; border: 1px solid #000; font-size:0.75rem;">${i+1}</td>
+                          <td style="padding:2px 4px;text-align:center; border: 1px solid #000; font-weight:600; white-space:nowrap; font-size:0.75rem;">${st ? (st.no_asesmen || '-') : ''}</td>
+                          <td style="padding:2px 4px; border: 1px solid #000; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:0.75rem;">${st ? st.nama : ''}</td>
+                          <td style="padding:2px 4px; border: 1px solid #000; height:18px; vertical-align:middle; overflow:hidden;"><div style="margin-left:${sigMargin}; font-size:0.7rem; color:#000; letter-spacing:0.5px; white-space:nowrap;"><span style="display:inline-block; width:16px;">${i+1}.</span> ${dots}</div></td>
+                      </tr>`;
+                  }
+                  
+                  // Hitung rekap kelas
+                  let classStats = {};
+                  let totalRoomL = 0, totalRoomP = 0, totalRoom = 0;
+                  roomStudents.forEach(st => {
+                      let c = (st.kelas || '-').trim();
+                      let g = (st.gender || '').trim().toUpperCase();
+                      if (!classStats[c]) classStats[c] = { L: 0, P: 0, total: 0 };
+                      classStats[c].total++;
+                      totalRoom++;
+                      if (g === 'L' || g === 'LAKI-LAKI') { classStats[c].L++; totalRoomL++; }
+                      else { classStats[c].P++; totalRoomP++; }
+                  });
+                  
+                  let statsRows = Object.keys(classStats).sort().map(c => {
+                      let st = classStats[c];
+                      return `<tr><td style="border:1px solid #000; padding:2px 4px;">${c}</td><td style="border:1px solid #000; padding:2px 4px; text-align:center;">${st.L}</td><td style="border:1px solid #000; padding:2px 4px; text-align:center;">${st.P}</td><td style="border:1px solid #000; padding:2px 4px; text-align:center; font-weight:bold;">${st.total}</td></tr>`;
+                  }).join('');
+                  
+                  let summaryBox = `
+                  <div style="border:1px solid #000; padding:4px; font-size:0.7rem; width:fit-content; background-color:#fff;">
+                      <div style="font-weight:bold; margin-bottom:2px; text-align:center; border-bottom:1px solid #000; padding-bottom:2px;">Rekapitulasi Peserta</div>
+                      <table style="border-collapse:collapse; width:100%;">
+                          <thead>
+                              <tr style="background-color:#e2e8f0;"><th style="border:1px solid #000; padding:2px 4px;">Kelas</th><th style="border:1px solid #000; padding:2px 4px;">L</th><th style="border:1px solid #000; padding:2px 4px;">P</th><th style="border:1px solid #000; padding:2px 4px;">Jml</th></tr>
+                          </thead>
+                          <tbody>
+                              ${statsRows}
+                              <tr><td style="border:1px solid #000; padding:2px 4px; font-weight:bold;">TOTAL</td><td style="border:1px solid #000; padding:2px 4px; text-align:center; font-weight:bold;">${totalRoomL}</td><td style="border:1px solid #000; padding:2px 4px; text-align:center; font-weight:bold;">${totalRoomP}</td><td style="border:1px solid #000; padding:2px 4px; text-align:center; font-weight:bold;">${totalRoom}</td></tr>
+                          </tbody>
                       </table>
-                      <div style="display:flex; justify-content:flex-end; margin-top:0.75rem; font-size:0.85rem;">
-                          <div style="text-align:center; min-width: 200px;">
-                              <p style="margin-bottom:2rem;">Pengawas Ruangan,</p>
-                              <p style="margin:0;"><strong><u>${pengawasName}</u></strong></p>
-                              <p style="margin:0;">NIP ${pengawasNip.replace(/\./g, '')}</p>
+                  </div>
+                  `;
+
+                  let roomBody = `
+                      <div>
+                          ${headerTemplate}
+                          <h3 style="text-align:center; margin-bottom:0.75rem; font-size:1.15rem; text-transform:uppercase;">DAFTAR HADIR PESERTA ASESMEN</h3>
+                          <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem; font-size: 0.85rem;">
+                              <table style="border:none; border-collapse:collapse; line-height:1.4;">
+                                  <tr><td style="padding:0 8px 0 0; border:none; vertical-align:top;">Ruang</td><td style="padding:0 4px; border:none; vertical-align:top;">:</td><td style="padding:0; border:none; vertical-align:top;"><strong>${rName}</strong></td></tr>
+                                  <tr><td style="padding:0 8px 0 0; border:none; vertical-align:top;">Mata Pelajaran</td><td style="padding:0 4px; border:none; vertical-align:top;">:</td><td style="padding:0; border:none; vertical-align:top;"><strong>${mapel}</strong></td></tr>
+                                  <tr><td style="padding:0 8px 0 0; border:none; vertical-align:top;">Waktu Pelaksanaan</td><td style="padding:0 4px; border:none; vertical-align:top;">:</td><td style="padding:0; border:none; vertical-align:top;"><strong>${waktuPelaksanaan}</strong></td></tr>
+                              </table>
+                              <table style="border:none; border-collapse:collapse; line-height:1.4; text-align:left;">
+                                  <tr><td style="padding:0 8px 0 0; border:none; vertical-align:top;">Tanggal</td><td style="padding:0 4px; border:none; vertical-align:top;">:</td><td style="padding:0; border:none; vertical-align:top;"><strong>${tgl}</strong></td></tr>
+                                  <tr><td style="padding:0 8px 0 0; border:none; vertical-align:top;">Tahun Ajaran</td><td style="padding:0 4px; border:none; vertical-align:top;">:</td><td style="padding:0; border:none; vertical-align:top;"><strong>${db.settings.tahunAjaran}</strong></td></tr>
+                              </table>
+                          </div>
+                          <table style="table-layout:fixed; width:100%; border-collapse:collapse; margin-top:0.2rem; font-size:0.75rem; border:1px solid #000;">
+                            <thead>
+                              <tr style="background-color:#e2e8f0;">
+                                <th style="padding:4px;width:6%;text-align:center;border:1px solid #000;">NO</th>
+                                <th style="padding:4px;width:18%;text-align:center;border:1px solid #000;">NO. ASESMEN</th>
+                                <th style="padding:4px;width:41%;text-align:center;border:1px solid #000;">NAMA LENGKAP</th>
+                                <th style="padding:4px;width:35%;text-align:center;border:1px solid #000;">TANDA TANGAN</th>
+                              </tr>
+                            </thead>
+                            <tbody>${tableRows}</tbody>
+                          </table>
+                          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:0.75rem; font-size:0.85rem;">
+                              <div>${summaryBox}</div>
+                              <div style="text-align:center; min-width: 200px;">
+                                  <p style="margin-bottom:2rem;">Pengawas Ruangan,</p>
+                                  <p style="margin:0;"><strong><u>${pengawasName}</u></strong></p>
+                                  <p style="margin:0;">NIP ${pengawasNip.replace(/\./g, '')}</p>
+                              </div>
                           </div>
                       </div>`;
+                  allBodies.push(roomBody);
+              });
+
+              if (allBodies.length === 0 && ruang === 'ALL') {
+                  document.getElementById('dokumenScrollWrapper').innerHTML = `
+                  <div class="a4-kertas portrait">
+                      <div class="a4-content dokumen-page-content" style="padding:1.5cm; zoom:${scaleVal}%;">
+                          <div style="text-align:center; width:100%; padding: 2rem; color:red;">Tidak ada data siswa di ruangan manapun.</div>
+                      </div>
+                  </div>`;
+              } else {
+                  // Membungkus masing-masing ruang ke dalam Kertas A4 terpisah
+                  const multiplePagesHtml = allBodies.map(bodyHtml => `
+                      <div class="a4-kertas ${orientGlobal}">
+                          <div class="a4-content dokumen-page-content" style="display:block; padding: 1.5cm; zoom: ${scaleVal}%; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; color: #000; width: 100%; height: 100%;">
+                              ${bodyHtml}
+                          </div>
+                      </div>
+                  `).join('');
+                  document.getElementById('dokumenScrollWrapper').innerHTML = multiplePagesHtml;
+              }
+              return; // Selesai untuk render masal
           } else if(jenis === 'DAFTAR_HADIR_PENGAWAS' || jenis === 'DAFTAR_HADIR_PANITIA') {
               const roleTarget = jenis === 'DAFTAR_HADIR_PENGAWAS' ? 'PENGAWAS' : 'PANITIA';
               const docTitleText = jenis === 'DAFTAR_HADIR_PENGAWAS' ? 'DAFTAR HADIR PENGAWAS ASESMEN SUMATIF' : 'DAFTAR HADIR PANITIA ASESMEN SUMATIF';
@@ -4045,7 +4220,7 @@
           let logoKiriHtml = (db.settings.logoKiriUrl || db.settings.logoUrl) ? `<img src="${db.settings.logoKiriUrl || db.settings.logoUrl}" style="width:70px; height:70px; object-fit:contain;" />` : `<div style="width:70px;"></div>`;
           let logoKananHtml = db.settings.logoKananUrl ? `<img src="${db.settings.logoKananUrl}" style="width:70px; height:70px; object-fit:contain;" />` : `<div style="width:70px;"></div>`;
 
-          document.getElementById('dokumenPaperPreview').innerHTML = `
+          const finalBody = `
               <div class="kop-surat" style="justify-content: space-between;">
                   <div class="kop-logo">${logoKiriHtml}</div>
                   <div class="kop-text" style="flex:1; padding: 0 1rem;">
@@ -4056,6 +4231,14 @@
                   <div class="kop-logo">${logoKananHtml}</div>
               </div>
               ${body}
+          `;
+
+          document.getElementById('dokumenScrollWrapper').innerHTML = `
+              <div class="a4-kertas ${orientGlobal}">
+                  <div class="a4-content dokumen-page-content" style="display:block; padding: 1.5cm; zoom: ${scaleVal}%; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; color: #000; width: 100%; height: 100%;">
+                      ${finalBody}
+                  </div>
+              </div>
           `;
       }
       
@@ -4978,16 +5161,10 @@
               orien = 'landscape';
           }
           
-          // Memaksakan layout A4 persis seperti cetak kartu
+          // Memaksakan layout A4
           styleEl.innerHTML = `@media print { 
               @page { size: A4 ${orien}; margin: 0; } 
           }`;
-          
-          const kertas = document.getElementById('dokumenA4Kertas');
-          if (kertas) {
-              kertas.classList.remove('portrait', 'landscape');
-              kertas.classList.add(orien);
-          }
           
           document.body.classList.add('print-kartu-massal'); // Meminjam CSS Print Kartu Masal agar Sidebar hilang dan bersih
           showToast('Mempersiapkan Dokumen A4...');
@@ -5094,8 +5271,10 @@
       }
 
       document.getElementById('dokumenPrintScale')?.addEventListener('input', function(e) {
-          const content = document.getElementById('dokumenPaperContent');
-          if (content) content.style.zoom = (e.target.value || 100) + '%';
+          const contents = document.querySelectorAll('.dokumen-page-content');
+          contents.forEach(content => {
+              content.style.zoom = (e.target.value || 100) + '%';
+          });
       });
 
       document.getElementById('printScaleDenah')?.addEventListener('input', function(e) {
@@ -5821,7 +6000,8 @@
       });
 
       document.getElementById('btnSaveHeaderBanner')?.addEventListener('click', () => {
-          db.settings.headerBannerUrl = document.getElementById('settingHeaderBannerUrl').value;
+          const val = document.getElementById('settingHeaderBannerUrl').value.trim();
+          db.settings.headerBannerUrl = val || 'https://res.cloudinary.com/dqztkjx8i/image/upload/v1795446865/Banner_Animasi_1_xhjue4.gif';
           saveData();
           syncDataToCloud();
           renderDashboard();
@@ -7254,12 +7434,14 @@
               fetchPesertaCSV(true);
               fetchGuruCSV(true);
               fetchNilaiCSV(true);
+              fetchTautanSoalCSV();
           });
       } else {
           // Auto-tarik data CSV walau tanpa GAS
           fetchPesertaCSV(true);
           fetchGuruCSV(true);
           fetchNilaiCSV(true);
+          fetchTautanSoalCSV();
       }
 
       // PERMINTAAN USER: Auto-Refresh Sinkronisasi CSV berjalan di latar belakang
@@ -7268,6 +7450,7 @@
               fetchPesertaCSV(true);
               fetchGuruCSV(true);
               fetchNilaiCSV(true);
+              fetchTautanSoalCSV();
           }
       }, 45000); // Sinkronisasi setiap 45 detik agar data selalu Realtime tanpa mengganggu sistem
     })();
